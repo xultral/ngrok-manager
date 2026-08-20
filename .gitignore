@@ -1,0 +1,12 @@
+# 运行时生成
+tunnels.json
+__pycache__/
+*.pyc
+
+# 构建产物
+build/
+dist/
+*.manifest
+
+# 打包缓存
+*.pyz
