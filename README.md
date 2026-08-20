@@ -33,7 +33,7 @@
 
 ### 方式一：使用打包好的 exe（推荐）
 
-从 [GitHub Releases](https://github.com/) 下载 `ngrok-ui-v1.2-windows-x64.zip`，解压后双击 `ngrok-ui.exe`：
+从 [GitHub Releases](https://github.com/xultral/ngrok-manager/releases) 下载 `ngrok-ui-v1.2-windows-x64.zip`，解压后双击 `ngrok-ui.exe`：
 
 1. **快速配置**：粘贴 authtoken（在 ngrok 控制台 https://dashboard.ngrok.com/get-started/your-authtoken 获取），点「保存到 ngrok」
 2. **隧道映射**：填写 名称 / 协议 / 本地端口 / 子域名 / 区域，点「＋ 添加到列表」，选中后点「启动所选」
@@ -143,3 +143,4 @@ ngrok-client/
 ## License
 
 [MIT](LICENSE)
+
