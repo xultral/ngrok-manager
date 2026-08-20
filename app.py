@@ -173,7 +173,7 @@ DOC_SECTIONS = [
 class App(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"{APP_NAME} v1.2")
+        self.title(f"{APP_NAME} v1.2.1")
         self.geometry("1160x800")
         self.minsize(1020, 720)
 

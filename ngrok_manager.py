@@ -468,10 +468,11 @@ class NgrokManager:
             return False, f"启动失败: {exc}"
 
         # 短等公网地址（此方法在后台线程执行，不阻塞界面）
+        # 公网地址来源：本地 API 轮询 + ngrok 日志兜底解析（二者任一命中即上线）
         proc = t.proc
         deadline = time.time() + 25
         while time.time() < deadline and proc is not None and proc.poll() is None:
-            url = self._try_get_public_url(t)
+            url = self._try_get_public_url(t) or t.public_url
             if url:
                 t.public_url = url
                 t.status = "running"
@@ -682,10 +683,32 @@ class NgrokManager:
         try:
             for line in stream:
                 line = line.strip()
-                if line:
-                    self.log(f"[{t.name}] {line}")
+                if not line:
+                    continue
+                self.log(f"[{t.name}] {line}")
+                self._parse_proc_line(t, line)
         except Exception:  # noqa: BLE001
             pass
+
+    def _parse_proc_line(self, t: Tunnel, line: str) -> None:
+        """从 ngrok 日志兜底识别运行状态（本地 API 轮询失效时仍能正确显示）。"""
+        # 1) 本地管理 API 端口：自动校正 t.api_port
+        if "starting web service" in line:
+            m = re.search(r"\baddr=127\.0\.0\.1:(\d+)", line)
+            if m:
+                port = int(m.group(1))
+                if port > 0 and port != t.api_port:
+                    self.log(f"[{t.name}] 本地 API 端口自动校正: {t.api_port} -> {port}")
+                    t.api_port = port
+        # 2) 公网地址：started tunnel 日志行里的 url=...
+        if "started tunnel" in line and t.status != "stopped":
+            m = re.search(r'\burl=(\S+)|["\']url["\']\s*:\s*["\']([^"\']+)', line)
+            if m:
+                url = (m.group(1) or m.group(2) or "").strip('"')
+                if url:
+                    t.public_url = url
+                    t.status = "running"
+                    t.error = ""
 
     def log(self, msg: str) -> None:
         self.log_lines.append(f"[{time.strftime('%H:%M:%S')}] {msg}")

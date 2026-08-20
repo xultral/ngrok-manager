@@ -15,7 +15,7 @@
 | --- | --- |
 | 快速配置 | 粘贴 authtoken 一键保存（等价 `ngrok config add-authtoken`）、检查配置、自动检测 / 下载 ngrok |
 | 隧道映射 | 图形化添加 http / https / tcp / tls 隧道，启动 / 停止 / 删除单个或全部 |
-| 实时状态 | 每 2 秒轮询本地管理 API，原地刷新 公网地址 / 请求数 / PID，选中与滚动位置不丢失 |
+| 实时状态 | 每 2 秒轮询本地管理 API + ngrok 日志兜底解析（双保险），原地刷新 公网地址 / 请求数 / PID，选中与滚动位置不丢失 |
 | 右键菜单 | 启动 / 停止 / 删除 / 复制地址 / 打开地址 / 仪表盘；双击行复制公网地址，Delete 键删除 |
 | 映射原理 | 内置内网穿透原理与一次请求完整链路的图文说明 |
 | 持久化 | 隧道定义自动保存到 `tunnels.json`，下次启动自动载入 |
@@ -33,7 +33,7 @@
 
 ### 方式一：使用打包好的 exe（推荐）
 
-从 [GitHub Releases](https://github.com/xultral/ngrok-manager/releases) 下载 `ngrok-ui-v1.2-windows-x64.zip`，解压后双击 `ngrok-ui.exe`：
+从 [GitHub Releases](https://github.com/xultral/ngrok-manager/releases) 下载 `ngrok-ui-v1.2.1-windows-x64.zip`，解压后双击 `ngrok-ui.exe`：
 
 1. **快速配置**：粘贴 authtoken（在 ngrok 控制台 https://dashboard.ngrok.com/get-started/your-authtoken 获取），点「保存到 ngrok」
 2. **隧道映射**：填写 名称 / 协议 / 本地端口 / 子域名 / 区域，点「＋ 添加到列表」，选中后点「启动所选」
@@ -143,4 +143,5 @@ ngrok-client/
 ## License
 
 [MIT](LICENSE)
+
 
